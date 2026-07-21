@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "swiss-earth-insights"
+version = "0.1.0"
+description = "Experiment 1 for a municipal construction activity explorer"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "geopandas>=1.0,<2",
+  "matplotlib>=3.9,<4",
+  "pandas>=2.2,<3",
+  "pillow>=10.4,<12",
+  "pyogrio>=0.10,<1",
+  "python-dotenv>=1.0,<2",
+  "pyproj>=3.7,<4",
+  "rasterio>=1.4,<2",
+  "requests>=2.32,<3",
+  "shapely>=2.0,<3",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3,<9",
+  "ruff>=0.9,<1",
+]
+
+[project.scripts]
+swiss-earth-insights = "swiss_earth_insights.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/swiss_earth_insights"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
